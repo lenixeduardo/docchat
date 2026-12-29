@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DocChat
 
-## Getting Started
+Aplicativo web em **Next.js + TypeScript + Tailwind CSS** integrado à **Gemini API** (`@google/genai`, modelo `gemini-helium`) para conversar com arquivos **CSV, PDF e Word (.docx)**.
 
-First, run the development server:
+## Funcionalidades
+- Upload por drag-and-drop ou seleção de múltiplos arquivos `.csv`, `.pdf` e `.docx` (até 15 MB).
+- **CSV:** detecção automática de tipos de coluna, suporte a separador `,` ou `;` e decimais no padrão brasileiro, estatísticas exatas, agrupamentos pré-calculados, prévia pesquisável e gráficos inline.
+- **PDF e Word (.docx):** extração por página/seção com busca lexical (RAG) e citações de fonte.
+- **Chat em streaming** com guardrails anti-alucinação, sugestões automáticas de perguntas, cópia de resposta, exportação em Markdown/PDF e modo claro/escuro.
 
+## Deploy na Vercel (1 clique)
+1. Importe este repositório em [vercel.com/new](https://vercel.com/new).
+2. Em **Environment Variables**, adicione:
+   - `GEMINI_API_KEY` = sua chave da [Google AI Studio](https://aistudio.google.com/apikey)
+3. Clique em **Deploy**.
+
+## Rodar localmente
 ```bash
+npm install
+cp .env.example .env.local
+# Preencha GEMINI_API_KEY em .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
